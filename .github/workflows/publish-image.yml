@@ -8,13 +8,15 @@ on:
       - '*'
   pull_request:
 
+permissions:
+  contents: read
 jobs:
   build:
     name: Build & Push
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
       - name: Build and Push
         uses: docker/build-push-action@3e7a4f6646880c6f63758d73ac32392d323eaf8f # v1
         with:
